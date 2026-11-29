@@ -1,0 +1,11 @@
+node_modules
+data
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+*.log
+*.test.js
+Dockerfile
+docker-compose.yml

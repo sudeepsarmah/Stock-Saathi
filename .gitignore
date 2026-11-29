@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Local data (SQLite database, WAL/SHM files, backups)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backup-*.db
+
+# Secrets and local configuration — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.claude/settings.local.json
+
+# Logs and runtime files
+*.log
+npm-debug.log*
+logs/
+*.pid
+
+# Test / coverage output
+coverage/
+.nyc_output/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
