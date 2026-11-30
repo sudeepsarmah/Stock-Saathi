@@ -2,6 +2,10 @@
 
 **A mobile-first Voice-to-Inventory assistant for small, owner-operated retail shops in India.**
 
+**▶ Try it live: https://stock-saathi.onrender.com** — works in any browser; on Android Chrome use
+"Install app", on iPhone Safari use Share → Add to Home Screen. (Free hosting: the first visit after
+a quiet period can take about a minute to wake up, and demo data resets on restart.)
+
 Shopkeepers speak naturally — in English, Hindi, Tamil, or any mix of them — to record sales,
 deliveries and corrections, and to ask about their stock. Every change is shown for confirmation
 before it is saved, nothing is guessed silently, and everything can be undone.
