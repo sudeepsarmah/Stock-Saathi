@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "description": "Stock Saathi — a mobile-first Voice-to-Inventory AI assistant for small Indian retail shops (English mixed with Hindi, Tamil and other regional languages)",
   "type": "module",
-  "main": "server/index.js",
+  "main": "server.js",
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server/index.js",
-    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js",
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server.js",
     "test": "node --disable-warning=ExperimentalWarning --test"
   },
   "license": "SEE LICENSE IN LICENSE",
