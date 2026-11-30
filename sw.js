@@ -1,6 +1,6 @@
 // Minimal service worker: caches the app shell so it opens on flaky networks.
 // API calls are NEVER cached or replayed — saves must reach the server.
-const CACHE = 'stock-saathi-v2';
+const CACHE = 'stock-saathi-v3';
 const SHELL = ['/', '/index.html', '/app.js', '/styles.css', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

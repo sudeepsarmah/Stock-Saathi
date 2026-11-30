@@ -55,17 +55,31 @@ h2 { font-size: 1.15rem; margin: 16px 0 8px; }
 .msg.warn { border-left: 4px solid var(--warn); }
 .msg .chips { margin-top: 8px; }
 .examples { display: flex; flex-wrap: wrap; gap: 8px; }
-.dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabs) + env(safe-area-inset-bottom)); z-index: 4; max-width: 600px; margin: 0 auto; padding: 8px 12px 12px; background: var(--bg); border-top: 1px solid var(--border); }
-.live { min-height: 24px; margin-bottom: 6px; font-size: 1.05rem; }
-.dock-row { display: flex; gap: 10px; align-items: center; }
-.dock-row form { flex: 1; display: flex; gap: 6px; }
-.dock-row input { flex: 1; min-height: 52px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
-.mic { width: 96px; height: 96px; flex: none; border-radius: 50%; border: 0; background: var(--primary); color: var(--primary-ink); font-size: 2.2rem; display: flex; align-items: center; justify-content: center; flex-direction: column; }
-.mic small { font-size: .7rem; }
-.mic.listening { background: var(--error); color: #fff; outline: 6px solid var(--error-t); }
+.dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabs) + env(safe-area-inset-bottom)); z-index: 4; max-width: 600px; margin: 0 auto; padding: 6px 12px 10px; background: var(--bg); border-top: 1px solid var(--border); }
+.live { min-height: 22px; margin-bottom: 2px; font-size: 1rem; text-align: center; overflow-wrap: anywhere; }
+.dock-mic { display: flex; justify-content: center; margin-bottom: 8px; }
+.mic-big { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--text); font-weight: 600; font-size: .95rem; -webkit-tap-highlight-color: transparent; }
+.mic-big:focus-visible { outline: none; }
+.mic-big:focus-visible .mic-circle { outline: 3px solid var(--primary); outline-offset: 4px; }
+.mic-big:active .mic-circle { transform: scale(.96); }
+.mic-label { min-height: 1.3em; }
+.dock-type { display: flex; gap: 8px; }
+.dock-type input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+.dock-type .btn { min-height: 48px; flex: none; }
+.mic { width: 80px; height: 80px; flex: none; border-radius: 50%; border: 0; background: var(--primary); color: var(--primary-ink); font-size: 2.3rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.mic.listening { background: var(--error); color: #fff; outline: 8px solid var(--error-t); }
 .mic.busy { opacity: .75; }
 .mic.unavailable { background: var(--border); color: var(--text2); }
 .mic-fab { position: fixed; right: 16px; bottom: calc(var(--tabs) + 16px + env(safe-area-inset-bottom)); width: 64px; height: 64px; font-size: 1.6rem; z-index: 4; }
+@media (max-height: 640px) { .mic { width: 68px; height: 68px; font-size: 1.8rem; } }
+
+/* Install banner (phones only) */
+.install { display: flex; align-items: center; gap: 10px; margin: 8px 12px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--primary); border-radius: var(--r); }
+.install img { width: 40px; height: 40px; border-radius: 9px; flex: none; }
+.install .txt { flex: 1; min-width: 0; font-size: .82rem; line-height: 1.3; color: var(--text2); }
+.install .txt b { display: block; font-size: .95rem; color: var(--text); }
+.install .btn { min-height: 44px; padding: 0 14px; flex: none; }
+.install .x { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--text2); font-size: 1.2rem; flex: none; }
 
 /* Buttons & chips */
 .btn { min-height: 52px; padding: 0 16px; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface); font-weight: 600; }

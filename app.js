@@ -57,6 +57,8 @@ const STR = {
     a_sale: 'Sold', a_purchase: 'Received', a_customer_return: 'Customer return', a_free_in: 'Free / scheme', a_damaged: 'Damaged', a_expired: 'Expired', a_supplier_return: 'To supplier', a_own_use: 'Own use', a_recount: 'Recount', a_set_price: 'Set price', a_create: 'New item', a_edit: 'Edited',
     ex: ['Aaj 20 packet Maggi stock mein add karo', '5 biscuit packet aur 2 tel ke dabbe bech diye', 'Kitna Amul butter bacha hai?', 'Kaunsa stock pichhle mahine se nahi bik raha?'],
     add_offer: '+ Add "{n}"', err: 'Something went wrong. Nothing was saved.',
+    install_title: 'Install Stock Saathi', install_body: 'Add it to your home screen. It opens full screen, like an app.', install_btn: 'Install', install_later: 'Not now',
+    install_ios: 'Tap Share ⬆️, then "Add to Home Screen".', install_manual: 'Open the browser menu ⋮ and tap "Install app" or "Add to Home screen".',
   },
   hi: {
     tab_bolo: 'बोलो', tab_stock: 'स्टॉक', tab_khata: 'खाता', tab_overview: 'सारांश',
@@ -82,6 +84,8 @@ const STR = {
     a_sale: 'बेचा', a_purchase: 'आया', a_customer_return: 'ग्राहक वापसी', a_free_in: 'फ्री / स्कीम', a_damaged: 'ख़राब', a_expired: 'एक्सपायर', a_supplier_return: 'सप्लायर को', a_own_use: 'घर के लिए', a_recount: 'गिनती', a_set_price: 'रेट', a_create: 'नया आइटम', a_edit: 'बदला',
     ex: ['आज 20 पैकेट मैगी स्टॉक में ऐड करो', '5 biscuit packet aur 2 tel ke dabbe bech diye', 'कितना अमूल बटर बचा है?', 'Kaunsa stock pichhle mahine se nahi bik raha?'],
     add_offer: '+ "{n}" जोड़ें', err: 'कुछ गड़बड़ हुई। कुछ सेव नहीं हुआ।',
+    install_title: 'Stock Saathi इंस्टॉल करें', install_body: 'होम स्क्रीन पर जोड़ें — ऐप की तरह पूरी स्क्रीन में खुलेगा।', install_btn: 'इंस्टॉल', install_later: 'अभी नहीं',
+    install_ios: 'शेयर ⬆️ दबाएँ, फिर "Add to Home Screen" चुनें।', install_manual: 'ब्राउज़र मेनू ⋮ खोलें और "Install app" या "Add to Home screen" दबाएँ।',
   },
   ta: {
     tab_bolo: 'பேசு', tab_stock: 'ஸ்டாக்', tab_khata: 'கணக்கு', tab_overview: 'சுருக்கம்',
@@ -107,6 +111,8 @@ const STR = {
     a_sale: 'விற்றது', a_purchase: 'வந்தது', a_customer_return: 'வாடிக்கையாளர் திருப்பல்', a_free_in: 'இலவசம்', a_damaged: 'சேதம்', a_expired: 'காலாவதி', a_supplier_return: 'சப்ளையருக்கு', a_own_use: 'சொந்த உபயோகம்', a_recount: 'எண்ணிக்கை', a_set_price: 'விலை', a_create: 'புதிய பொருள்', a_edit: 'மாற்றம்',
     ex: ['ரெண்டு Maggi vitten', 'பத்து கிலோ சர்க்கரை வந்தது', 'அரிசி எவ்வளவு இருக்கு?', 'எது கம்மியா இருக்கு?'],
     add_offer: '+ "{n}" சேர்', err: 'ஏதோ தவறு. எதுவும் சேமிக்கவில்லை.',
+    install_title: 'Stock Saathi நிறுவுக', install_body: 'முகப்புத் திரையில் சேர்க்கவும் — செயலி போல முழுத் திரையில் திறக்கும்.', install_btn: 'நிறுவு', install_later: 'இப்போது வேண்டாம்',
+    install_ios: 'Share ⬆️ தட்டி, "Add to Home Screen" தேர்வு செய்யவும்.', install_manual: 'உலாவி மெனு ⋮ திறந்து "Install app" அல்லது "Add to Home screen" தட்டவும்.',
   },
 };
 const UNIT_L = {
@@ -534,10 +540,16 @@ function openDraftSheet() {
 }
 
 // ═══════════════ Views ═══════════════
+// Drawn icons (emoji render small/dark and differ per phone); they take the button's text colour.
+const MIC_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+const STOP_SVG = '<svg viewBox="0 0 24 24" width=".8em" height=".8em" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>';
 function micHtml(fab = false) {
   const cls = !SR ? 'unavailable' : S.listening ? 'listening' : S.busy ? 'busy' : '';
   const label = S.listening ? T('listening') : S.busy ? T('thinking') : T('tap_speak');
-  return `<button id="mic" class="mic ${fab ? 'mic-fab' : ''} ${cls}" data-act="mic" aria-label="${esc(label)}">🎙${fab ? '' : `<small>${esc(label.split('…')[0])}</small>`}</button>`;
+  const icon = S.listening ? STOP_SVG : MIC_SVG;
+  if (fab) return `<button id="mic" class="mic mic-fab ${cls}" data-act="mic" aria-label="${esc(label)}">${icon}</button>`;
+  // Bolo: big centred mic with its label underneath (one button = one big tap target)
+  return `<button id="mic" class="mic-big ${cls}" data-act="mic" aria-label="${esc(label)}"><span class="mic mic-circle ${cls}" aria-hidden="true">${icon}</span><span class="mic-label">${esc(label)}</span></button>`;
 }
 function renderMic() {
   const m = $('#mic');
@@ -565,10 +577,8 @@ async function renderBolo(v) {
       .join('')}</div>
     <div class="dock">
       <div id="live" class="live muted" aria-live="polite"></div>
-      <div class="dock-row">
-        <form data-act="text-form"><input id="textCmd" enterkeyhint="send" autocomplete="off" placeholder="${esc(T('type_here'))}" aria-label="${esc(T('type_here'))}"><button class="btn" type="submit">${T('send')}</button></form>
-        ${micHtml()}
-      </div>
+      <div class="dock-mic">${micHtml()}</div>
+      <form class="dock-type" data-act="text-form"><input id="textCmd" enterkeyhint="send" autocomplete="off" placeholder="${esc(T('type_here'))}" aria-label="${esc(T('type_here'))}"><button class="btn" type="submit">${T('send')}</button></form>
     </div>`;
   window.scrollTo(0, document.body.scrollHeight);
   if (!S.overview) refreshOverview();
@@ -777,6 +787,7 @@ function renderView() {
   $('#brand').innerHTML = `Stock Saathi${S.set.shop ? `<small>${esc(S.set.shop)}</small>` : ''}`;
   setConn(S.conn);
   VIEWS[S.tab]($('#view'));
+  renderInstallBar(); // re-translate the install banner on language change
 }
 function go(tab) {
   S.tab = tab;
@@ -798,6 +809,10 @@ document.addEventListener('click', async (e) => {
       return startListening(S.draft?.question && $('#overlay .sheet[data-kind="draft"]') ? 'answer' : 'command');
     case 'answer-voice':
       return startListening('answer');
+    case 'install':
+      return runInstall();
+    case 'install-later':
+      return snoozeInstall(3);
     case 'example':
       return sendCommand([{ text: v }], 'text');
     case 'go':
@@ -958,6 +973,59 @@ $('#settingsBtn').onclick = openSettings;
 window.addEventListener('error', () => toast(T('err'), 'err'));
 window.addEventListener('unhandledrejection', () => toast(T('err'), 'err'));
 document.addEventListener('visibilitychange', pollHealth);
+
+// ═══════════════ Install prompt (phones only) ═══════════════
+// Android Chrome/Edge/Samsung: native prompt via beforeinstallprompt. iPhone/iPad have no API, so we
+// show "Share → Add to Home Screen". Other mobile browsers get menu instructions. Never shown when
+// already installed or on desktop; "Not now" snoozes it for 3 days.
+const INSTALL = { evt: null, kind: null, ready: false };
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isPhone = () => matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 820;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function renderInstallBar() {
+  const bar = $('#installBar');
+  if (!bar) return;
+  const show = INSTALL.ready && INSTALL.kind && S.set.lang && !isStandalone() && isPhone() && Date.now() > load('ss_install_snooze', 0);
+  bar.classList.toggle('hidden', !show);
+  if (!show) return;
+  const body = INSTALL.kind === 'prompt' ? T('install_body') : INSTALL.kind === 'ios' ? T('install_ios') : T('install_manual');
+  bar.innerHTML = `<img src="/icon-192.png" alt=""><div class="txt"><b>${esc(T('install_title'))}</b>${esc(body)}</div>${
+    INSTALL.kind === 'prompt' ? `<button class="btn primary" data-act="install">${esc(T('install_btn'))}</button>` : ''
+  }<button class="x" data-act="install-later" aria-label="${esc(T('install_later'))}" title="${esc(T('install_later'))}">✕</button>`;
+}
+function snoozeInstall(days) {
+  save('ss_install_snooze', Date.now() + days * 864e5);
+  renderInstallBar();
+}
+async function runInstall() {
+  const ev = INSTALL.evt;
+  if (!ev) return;
+  INSTALL.evt = null; // a prompt event can be used only once
+  ev.prompt();
+  const { outcome } = await ev.userChoice;
+  if (outcome === 'accepted') INSTALL.kind = null;
+  else snoozeInstall(3);
+  renderInstallBar();
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // show our own banner instead of the browser's mini-infobar
+  INSTALL.evt = e;
+  INSTALL.kind = 'prompt';
+  renderInstallBar();
+});
+window.addEventListener('appinstalled', () => {
+  INSTALL.evt = null;
+  snoozeInstall(3650);
+});
+setTimeout(() => { // let the screen settle first
+  INSTALL.ready = true;
+  if (!INSTALL.kind && isIOS()) INSTALL.kind = 'ios';
+  renderInstallBar();
+}, 4000);
+setTimeout(() => { // browser never offered a native prompt → show menu instructions instead
+  if (!INSTALL.kind) INSTALL.kind = 'manual';
+  renderInstallBar();
+}, 20000);
 
 // ═══════════════ Boot ═══════════════
 const qpLang = new URLSearchParams(location.search).get('lang'); // demo links: /?lang=hi#/bolo
