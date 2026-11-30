@@ -23,7 +23,7 @@ before it is saved, nothing is guessed silently, and everything can be undone.
 
 ## Quick start with Docker
 
-Requirements: Docker Desktop (or Docker Engine) with Compose v2.24+.
+Requirements: Docker Desktop (or Docker Engine) with Docker Compose v2.
 
 ```bash
 docker compose up --build
@@ -42,6 +42,16 @@ docker compose cp stock-saathi:/app/data/stock-saathi.db ./backup.db   # backup
 
 Container: `node:22-alpine`, unprivileged `node` user, SQLite on the `stock-data` volume,
 health check on `/api/health`, `restart: unless-stopped`.
+
+### Free public demo on Render
+
+`render.yaml` deploys the same Dockerfile to Render's free plan (HTTPS included, so the PWA
+can be installed on phones). In Render: **New → Blueprint →** pick this repo → **Apply**.
+
+Free-plan notes: the service sleeps after ~15 minutes without visitors (the first visit then
+takes about a minute to wake), and the free plan has no persistent disk, so the database resets
+to the demo data on every restart or redeploy. That is fine for a demo; for real use, attach a
+disk (paid) or run it with Docker Compose on any server.
 
 ## Local setup without Docker
 

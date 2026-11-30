@@ -15,7 +15,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
-COPY *.js *.html *.css *.svg *.webmanifest ./
+COPY *.js *.html *.css *.svg *.png *.webmanifest ./
 
 RUN mkdir -p /app/data && chown -R node:node /app/data
 USER node

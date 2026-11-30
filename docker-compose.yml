@@ -7,16 +7,21 @@ services:
     container_name: stock-saathi
     restart: unless-stopped
     ports:
-      - "${PORT:-3000}:3000"
+      - "3000:3000"
+    # Every value has a working default, so no .env file is needed.
+    # If a .env file exists next to this file, Compose reads it automatically
+    # to fill in the ${...} values below (placeholders count as "not set").
     environment:
+      PORT: "3000"
       DB_PATH: /app/data/stock-saathi.db
       SEED_DEMO_DATA: "${SEED_DEMO_DATA:-true}"
       NLU_PROVIDER: "${NLU_PROVIDER:-rules}"
+      NLU_API_KEY: "${NLU_API_KEY:-}"
+      NLU_MODEL: "${NLU_MODEL:-}"
+      NLU_TIMEOUT_SECONDS: "${NLU_TIMEOUT_SECONDS:-10}"
       STT_PROVIDER: "${STT_PROVIDER:-browser}"
-    # Optional: provider credentials in a local .env file (never committed).
-    env_file:
-      - path: .env
-        required: false
+      STT_API_KEY: "${STT_API_KEY:-}"
+      RATE_LIMIT_PER_MINUTE: "${RATE_LIMIT_PER_MINUTE:-30}"
     volumes:
       - stock-data:/app/data
 

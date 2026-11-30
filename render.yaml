@@ -1,0 +1,20 @@
+# Render Blueprint: free public demo built from the Dockerfile.
+# Render → New → Blueprint → select this repo → Apply.
+# Free plan: sleeps when idle; no persistent disk, so data resets to the demo seed on restart.
+services:
+  - type: web
+    name: stock-saathi
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: NLU_PROVIDER
+        value: rules
+      - key: STT_PROVIDER
+        value: browser
