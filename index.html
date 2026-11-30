@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f7b5f">
+  <meta name="description" content="Stock Saathi — voice inventory assistant for small shops">
+  <title>Stock Saathi</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stock Saathi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand" id="brand">Stock Saathi</div>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+    <button id="langBtn" class="icon-btn" aria-label="Language">EN</button>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabs" aria-label="Main">
+    <button data-tab="bolo"><span class="ic">🎙</span><span data-t="tab_bolo">Bolo</span></button>
+    <button data-tab="stock"><span class="ic">📦</span><span data-t="tab_stock">Stock</span><span id="stockBadge" class="badge hidden"></span></button>
+    <button data-tab="khata"><span class="ic">📒</span><span data-t="tab_khata">Khata</span></button>
+    <button data-tab="overview"><span class="ic">📊</span><span data-t="tab_overview">Overview</span></button>
+  </nav>
+
+  <div id="overlay"></div>
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <noscript>Stock Saathi needs JavaScript.</noscript>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# One-command start:   docker compose up --build
+# Then open http://localhost:3000   (no API keys or .env needed)
+services:
+  stock-saathi:
+    build: .
+    image: stock-saathi:latest
+    container_name: stock-saathi
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      DB_PATH: /app/data/stock-saathi.db
+      SEED_DEMO_DATA: "${SEED_DEMO_DATA:-true}"
+      NLU_PROVIDER: "${NLU_PROVIDER:-rules}"
+      STT_PROVIDER: "${STT_PROVIDER:-browser}"
+    # Optional: provider credentials in a local .env file (never committed).
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - stock-data:/app/data
+
+volumes:
+  stock-data:
